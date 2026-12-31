@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GATE 2028 CSE prep</title><meta name="claude:search" content="GATE 2028 computer science study planner. Track subtopics, study timers, penalties, mock scores and PYQ revisions, with a countdown and hours-left counter.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1024;--card:#171b38;--ink:#e9ebfb;--dim:#9aa0c9;--line:#30365f;--a:#5ee6c5;--bad:#ff6b81;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',sans-serif}main{max-width:900px;margin:auto;padding:18px}
+h1,h2,h3,.big{font-family:'Chakra Petch',sans-serif}.big{font-size:clamp(1.8rem,8vw,3.6rem);color:var(--a);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px}button.on{background:var(--a);color:var(--bg)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+a{color:var(--a)}small{color:var(--dim)}.late{color:var(--bad)}progress{width:100%;accent-color:var(--a)}summary{cursor:pointer;padding:6px 0}input[type=number]{width:80px}
+.hero{border:0;border-radius:14px;padding:16px;color:#10122a;background:linear-gradient(110deg,#5ee6c5,#7cc4ff,#c49bff,#ff9ecb,#ffd36e,#5ee6c5);background-size:300% 100%;animation:flow 12s linear infinite}
+.hero b{font:700 clamp(2.4rem,11vw,4.5rem)/1 'Chakra Petch',sans-serif;display:block}.bar{height:12px;background:#10122a33;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#10122a;border-radius:9px;animation:grow 1s ease-out}
+.grid .box{border-top:5px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 65%);transition:transform .2s}.grid .box:hover{transform:translateY(-3px)}
+.grid h3{color:var(--c)}progress{accent-color:var(--c,var(--a))}.done{box-shadow:0 0 0 2px var(--c);animation:pop .6s}
+h1{background:linear-gradient(90deg,#5ee6c5,#c49bff,#ff9ecb);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes flow{to{background-position:300% 0}}@keyframes grow{from{width:0}}@keyframes pop{50%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><p style="max-width:900px;margin:10px auto 0;padding:0 18px"><a href="index.html" style="color:inherit">All my planners</a></p><main id="app"></main><script>
+const CORE=[
+["Digital Logic",14,"Boolean algebra: laws, algebraic minimisation; Minimisation: Karnaugh map, tabular method; Combinational circuits: adders, multiplexers, decoders; Sequential circuits: flip-flops, counters, registers; Numbers: representation, fixed point, floating point, arithmetic"],
+["Computer Organization & Architecture",30,"Instructions: instruction set, addressing modes; ALU: arithmetic unit, logic unit design; Control unit: hardwired, microprogrammed; Memory: interfacing, hierarchy, performance; Cache: direct, associative, set associative mapping; I/O: interrupts, DMA; Pipelining: stages, speedup, structural hazards, data hazards, control hazards"],
+["Databases",25,"ER model: entities, relationships; Relational model: relational algebra, tuple calculus; SQL: queries, joins, nested queries, aggregation; Design: integrity constraints, functional dependencies, normal forms; Storage: file organisation, B trees, B+ trees; Transactions: ACID, serialisability, concurrency control"],
+["Operating System",25,"Basics: system calls, processes, threads, IPC; CPU scheduling: algorithms, I/O scheduling; Synchronisation: critical section, semaphores, classic problems; Deadlock: prevention, avoidance, detection; Memory: paging, segmentation, virtual memory, page replacement; File systems: allocation, directories"],
+["Computer Networks",25,"Foundations: layering, circuit switching, packet switching, virtual circuits, performance metrics; Data link: error detection, MAC, Ethernet; Routing: distance vector, link state; IPv4: fragmentation, CIDR, NAT; TCP: flow control, congestion control, socket API; Application: DNS, HTTP"],
+["Programming & Data Structures",21,"C: pointers, functions, storage classes; Recursion: tracing, recurrences; Linear: arrays, stacks, queues, linked lists; Trees: binary trees, BST, binary heaps; Graphs: representations"],
+["Algorithms",21,"Analysis: asymptotic notation, time and space complexity; Search and sort: searching, sorting, hashing; Design: greedy, dynamic programming, divide and conquer; Graphs: traversals, minimum spanning trees, shortest paths"],
+["Theory of Computation",20,"Regular: regular expressions, finite automata; Context free: grammars, pushdown automata; Languages: closure properties, pumping lemma; Computability: Turing machines, undecidability"],
+["Compiler Design",13,"Front end: lexical analysis, parsing; Translation: syntax directed translation, runtime environments, intermediate code; Optimisation: local optimisation, constant propagation, liveness, common subexpressions"]];
+const SIDE=[
+["General Aptitude",30,"Verbal: grammar, vocabulary, reading comprehension; Quantitative: ratios, percentages, series, data interpretation, mensuration, statistics; Analytical: deduction, analogy, numerical reasoning; Spatial: transformations, assembling shapes, paper folding"],
+["Discrete Mathematics",30,"Logic: propositional, first order; Sets: relations, functions, partial orders, lattices; Algebra: monoids, groups; Graph theory: connectivity, matching, colouring; Combinatorics: counting, recurrences, generating functions"],
+["Linear Algebra",25,"Matrices: operations, determinants; Systems: linear equations, LU decomposition; Eigen: eigenvalues, eigenvectors"],
+["Calculus",25,"Limits: limits, continuity, differentiability; Applications: maxima, minima, mean value theorem; Integration: definite, indefinite"],
+["Probability & Statistics",30,"Basics: conditional probability, Bayes theorem; Variables: random variables, mean, median, mode, standard deviation; Distributions: uniform, normal, exponential, Poisson, binomial"]];
+const DAY=864e5,START=Date.UTC(2027,1,20),iso=t=>new Date(t).toISOString().slice(0,10),nice=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const today=()=>Date.parse(new Date().toLocaleDateString("en-CA"));
+let S={done:{},time:{},score:{},manual:0,run:null,exam:"2028-02-05"};
+try{Object.assign(S,JSON.parse(localStorage.gate28||"{}"))}catch(e){}
+const save=()=>{try{localStorage.gate28=JSON.stringify(S)}catch(e){console.warn("Storage blocked, progress will not be kept")}};
+const subjects=[],leaves=[];
+const HRS={"Machine Learning":90,"Artificial Intelligence":60,"Digital Logic":50,"Computer Organization & Architecture":130,"Databases":110,"Operating System":100,"Computer Networks":110,"Programming & Data Structures":90,"Algorithms":90,"Theory of Computation":100,"Compiler Design":45,"General Aptitude":70,"Discrete Mathematics":90,"Linear Algebra":40,"Calculus":35,"Probability & Statistics":50};
+S.notes??={};S.rev??={};S.err??={};
+function track(list,t=START){for(const[name,len,str]of list){const study=[...Array(len-1)].map((_,i)=>t+i*DAY).filter(d=>new Date(d).getUTCDay());
+const topics=str.split("; ").map(x=>{const[h,l]=x.split(": ");return{key:name+"/"+h,name:h,subs:l.split(", ")}});
+const n=topics.reduce((a,p)=>a+p.subs.length,0),hrs=HRS[name]*.65/n;let i=0,prev=t;
+for(const p of topics)p.subs=p.subs.map(u=>{const due=study[Math.ceil(++i*study.length/n)-1],o={key:p.key+"/"+u,name:u,hrs,start:prev,due};prev=due;leaves.push(o);return o});
+subjects.push({key:name,name,topics,start:t,end:t+(len-1)*DAY});t+=len*DAY}}
+track(CORE);track(SIDE,Date.UTC(2027,3,16));
+const DASTART=Date.UTC(2027,8,2),cse=subjects.length,cseLeaves=leaves.length;
+track([["Machine Learning",45,"Regression: simple linear, multiple linear, ridge, logistic; Classification: k-nearest neighbour, naive Bayes, linear discriminant analysis, support vector machine, decision trees; Model evaluation: bias-variance trade-off, leave-one-out cross-validation, k-fold cross-validation; Neural networks: multi-layer perceptron, feed-forward network; Clustering: k-means and k-medoid, hierarchical top-down and bottom-up, single and multiple linkage; Dimensionality: principal component analysis"],["Artificial Intelligence",30,"Search: uninformed, informed, adversarial; Uncertainty: conditional independence representation, variable elimination, approximate inference by sampling"]],DASTART);
+const da=subjects.splice(cse);
+const secs=k=>{let s=0;for(const x in S.time)if(x==k||x.startsWith(k+"/"))s+=S.time[x];if(S.run&&(S.run.k==k||S.run.k.startsWith(k+"/")))s+=(Date.now()-S.run.at)/1000;return s};
+const hms=s=>[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
+const late=u=>S.done[u.key]?S.done[u.key]>u.due:today()>u.due;
+const penalty=()=>leaves.filter(late).length+S.manual;
+const left=d=>{const n=Math.round((d-today())/DAY);return n<0?`<span class="late">${-n} days overdue</span>`:`${n} days left`};
+function toggle(k){if(S.run){S.time[S.run.k]=(S.time[S.run.k]||0)+(Date.now()-S.run.at)/1000}S.run=S.run&&S.run.k==k?null:{k,at:Date.now()};save();render()}
+const open=new Set();
+const meta=(k,list)=>{const h=list.reduce((a,u)=>a+u.hrs,0),done=list.filter(u=>S.done[u.key]).length,s=list[0].start,e=list[list.length-1].due;
+return`<small>${done}/${list.length} done, syllabus ${h.toFixed(1)} h, ${Math.round((e-s)/DAY)+1}-day window, due ${nice(e)}, ${done==list.length?"complete":left(e)}</small><progress max="${list.length}" value="${done}"></progress>`};
+const timer=k=>`<span><span data-t="${k}">${hms(secs(k))}</span> <button data-run="${k}" class="${S.run&&S.run.k==k?"on":""}">${S.run&&S.run.k==k?"Stop":"Start"}</button></span>`;
+const leaf=(u,path)=>`<div class="row"><label><input type="checkbox" data-done="${u.key}" ${S.done[u.key]?"checked":""}> ${path?u.key.replaceAll("/",": "):u.name}<br><small>${u.hrs.toFixed(1)} h target, due ${nice(u.due)}, ${S.done[u.key]?(late(u)?'<span class="late">finished late</span>':"finished"):left(u.due)}</small></label>${timer(u.key)}</div>`;
+const fold=(k,title,body,c="")=>`<details class="${c}" data-o="${k}" ${open.has(k)?"open":""}><summary>${title}</summary>${body}</details>`;
+const PHASES=[["20 Feb to 1 Sep 2027","Syllabus: core subjects in order, maths in the shared track until 15 Apr, then aptitude and maths revision from 16 Apr"],["2 Sep to 15 Nov 2027","GATE DA add-on: Machine Learning, then AI"],["2 Sep to 15 Oct 2027","PYQ revision 1"],["16 Oct to 15 Nov 2027","PYQ revision 2"],["16 Nov 2027 to 15 Jan 2028","4 mocks per subject and 4 full-length mocks"],["16 Jan 2028 to exam","Short notes, weak topics and error log"]];
+const tests=[...subjects.map(s=>s.name+" subject test"),...[...CORE.map(s=>s[0]),"Engineering Mathematics","General Aptitude"].flatMap(n=>[1,2,3,4].map(i=>n+" mock "+i)),...[1,2,3,4].map(i=>"Full-length mock "+i)];
+const all=s=>s.topics.flatMap(p=>p.subs);
+const extra=s=>{const t=HRS[s.name],x=secs(s.key)/3600,ready=all(s).every(u=>S.done[u.key]),r=S.rev[s.name]||0;
+return`<div class="row">Hours: ${x.toFixed(1)} of ${t} <small>${Math.round(t*.65)} h syllabus, ${t-Math.round(t*.65)} h revision</small></div><progress max="${t}" value="${x}"></progress>
+<div class="row"><label><input type="checkbox" data-notes="${s.name}" ${S.notes[s.name]?"checked":""}> Short notes made</label><small>${ready?"Syllabus complete":"Syllabus in progress"}</small></div>
+<div class="row">PYQ revisions: ${r}<span><button data-rev="${s.name}" data-n="-1" aria-label="Remove one revision">−</button> <button data-rev="${s.name}" data-n="1" aria-label="Add one revision">+</button></span></div>`};
+const TYPES=["Concept","Silly","Time"];
+const analysis=n=>{const m=[1,2,3,4].map(i=>n+" mock "+i),sc=m.map(k=>S.score[k]).filter(v=>v!==undefined&&v!=="").map(Number),lost=TYPES.map((_,j)=>m.reduce((a,k)=>a+ +(S.err[k]?.[j]||0),0)),top=Math.max(...lost);
+const sum=sc.length?`${sc.length}/4 taken, average ${(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1)}, best ${Math.max(...sc)}${sc.length>1?", change "+(sc.at(-1)-sc[0]).toFixed(1):""}${top?". Fix first: "+TYPES[lost.indexOf(top)].toLowerCase()+" errors":""}`:"No mock scores yet";
+return fold("an/"+n,`${n}<br><small>${sum}</small>`,`<div class="row">${link(GO+"/goclasses","Subject-wise tests")}${link(GO+"/gateoverflow","Mock tests")}</div>`+m.map((k,i)=>`<div class="row">Mock ${i+1}<label>Score <input type="number" min="0" max="100" data-score="${k}" value="${S.score[k]??""}"></label>${TYPES.map((y,j)=>`<label>${y} <input type="number" min="0" data-err="${k}" data-j="${j}" value="${S.err[k]?.[j]??""}"></label>`).join("")}<input style="width:100%" placeholder="Weak topics and next action" aria-label="Notes for ${k}" data-err="${k}" data-j="3" value="${(S.err[k]?.[3]??"").replaceAll("&","&amp;").replaceAll('"',"&quot;")}"></div>`).join(""),"box")};
+function resum(el){const d=el.closest("details");if(!d)return;const t=document.createElement("div");t.innerHTML=analysis(d.dataset.o.slice(3));d.querySelector("summary").innerHTML=t.querySelector("summary").innerHTML}
+const color=s=>`--c:hsl(${[...subjects,...da].indexOf(s)*137%360} 85% 68%)`,complete=s=>all(s).every(u=>S.done[u.key]);
+const TOTAL=subjects.reduce((a,s)=>a+HRS[s.name],0);let shown=TOTAL;
+function hero(){const fin=subjects.filter(complete),left=TOTAL-fin.reduce((a,s)=>a+HRS[s.name],0),syl=leaves.slice(0,cseLeaves).filter(u=>!S.done[u.key]).reduce((a,u)=>a+u.hrs,0);
+return`<div class="hero">Final hours left<b id="hl">${Math.round(shown)}</b>of ${TOTAL} h. ${fin.length} of ${subjects.length} subjects complete. Syllabus study still to do: ${Math.round(syl)} h.<div class="bar"><i style="width:${(TOTAL-left)/TOTAL*100}%"></i></div></div>`}
+function count(){const to=TOTAL-subjects.filter(complete).reduce((a,s)=>a+HRS[s.name],0),from=shown,t0=performance.now();if(to==from)return;shown=to;
+const step=t=>{const p=matchMedia("(prefers-reduced-motion:reduce)").matches?1:Math.min(1,(t-t0)/900),e=document.getElementById("hl");if(e)e.textContent=Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,GO="https://gateoverflow.in/exams";
+const go=n=>n.startsWith("Full-length")?link(GO+"/gate?etype=mixed-subjects","Open full mocks"):n.endsWith("subject test")?link(GO+"/goclasses","Open subject tests"):link(GO+"/gateoverflow","Open mock tests");
+const views={
+"GATE DA":()=>{const wait=Math.ceil((DASTART-today())/DAY),t=da.reduce((a,s)=>a+secs(s.key),secs("DA"));
+return`<h2>GATE DA add-on</h2><p>Starts 2 Sep 2027, after the CSE syllabus${wait>0?`, in ${wait} days`:""}. Only Machine Learning and AI are included.</p><div class="box row">DA revision timer ${timer("DA")}<small>Total DA time: ${(t/3600).toFixed(1)} of 150 h</small></div>`+da.map(s=>fold(s.key,s.name,meta(s.key,all(s))+`<div class="row">Subject timer ${timer(s.key)}</div>`+extra(s)+s.topics.map(p=>fold(p.key,p.name,meta(p.key,p.subs)+`<div class="row">Topic timer ${timer(p.key)}</div>`+p.subs.map(u=>leaf(u)).join(""))).join(""),"box")+analysis(s.name)).join("")},
+Analysis:()=>`<p>Enter each mock score out of 100 and the marks you lost to each kind of error.</p>${[...CORE.map(s=>s[0]),"Engineering Mathematics","General Aptitude"].map(analysis).join("")}`,
+Revision:()=>`<h2>Notes and PYQ revisions</h2>${subjects.map(s=>`<div class="box"><h3>${s.name}</h3>${extra(s)}</div>`).join("")}`,
+Home:()=>`<div class="grid">${subjects.map(s=>`<div class="box ${complete(s)?"done":""}" style="${color(s)}"><h3>${s.name}${complete(s)?" ✓":""}</h3>${meta(s.key,all(s))}<div class="row">${timer(s.key)}</div></div>`).join("")}</div><h2>Roadmap</h2>${PHASES.map(p=>`<div class="box"><b>${p[0]}</b><br>${p[1]}</div>`).join("")}`,
+Subjects:()=>subjects.map(s=>fold(s.key,s.name,meta(s.key,all(s))+`<div class="row">Subject timer ${timer(s.key)}</div>`+extra(s)+``+s.topics.map(p=>fold(p.key,p.name,meta(p.key,p.subs)+`<div class="row">Topic timer ${timer(p.key)}</div>`+p.subs.map(u=>leaf(u)).join(""))).join(""),"box")).join(""),
+Due:()=>{const l=leaves.filter(u=>!S.done[u.key]).sort((a,b)=>a.due-b.due).slice(0,12);return`<h2>Next to finish</h2><div class="box">${l.map(u=>leaf(u,1)).join("")||"All subtopics are complete."}</div>`},
+Tests:()=>`<p>Enter each score out of 100. Tests open on ${link(GO,"GATE Overflow")}.</p><div class="box">${tests.map(n=>`<div class="row"><span>${n}<br>${go(n)}</span><input type="number" min="0" max="100" data-score="${n}" value="${S.score[n]??""}"></div>`).join("")}</div>`};
+let tab=location.hash=="#da"?"GATE DA":"Home";
+function render(){app.innerHTML=`<h1>GATE 2028, CSE</h1><div class="big" id="cd"></div><small>Countdown to <input type="date" id="exam" value="${S.exam}"> (estimated date, change it when announced)</small>
+${hero()}<div class="box row"><span>Penalties: <b class="late">${penalty()}</b> <small>1 per late subtopic, plus missed sessions</small></span><span><button data-pen="1">Add missed session</button> <button data-pen="-1">Undo</button></span></div>
+<nav>${Object.keys(views).map(v=>`<button data-tab="${v}" class="${v==tab?"on":""}">${v}</button>`).join("")}</nav>${views[tab]()}`;tick();count()}
+function tick(){const s=Math.max(0,(Date.parse(S.exam+"T09:00")-Date.now())/1000)||0;cd.textContent=`${Math.floor(s/86400)}d ${hms(s%86400)}`;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=hms(secs(e.dataset.t)))}
+app.onclick=e=>{const d=e.target.dataset;if(d.run)toggle(d.run);else if(d.tab){tab=d.tab;render()}else if(d.rev){S.rev[d.rev]=Math.max(0,(S.rev[d.rev]||0)+ +d.n);save();render()}else if(d.pen){S.manual=Math.max(0,S.manual+ +d.pen);save();render()}};
+app.onchange=e=>{const el=e.target,d=el.dataset;if(d.done){el.checked?S.done[d.done]=today():delete S.done[d.done];if(el.checked&&S.run&&S.run.k==d.done)return save(),toggle(d.done);save();render()}else if(d.score){S.score[d.score]=el.value;save();resum(el)}else if(d.notes){S.notes[d.notes]=el.checked;save();render()}else if(d.err){(S.err[d.err]??=[])[d.j]=el.value;save();resum(el)}else if(el.id=="exam"&&el.value){S.exam=el.value;save();tick()}};
+app.addEventListener("toggle",e=>{const k=e.target.dataset.o;e.target.open?open.add(k):open.delete(k)},true);
+render();setInterval(tick,1000);
+</script></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared maths: GATE and Skoltech</title>
+<meta name="claude:search" content="A 65-day study plan for a data science masters entrance exam, with topics matching GATE CSE highlighted, practice questions, timers and progress tracking.">
+<style>
+:root{--bg:#f4f8f7;--card:#fff;--ink:#12302e;--line:#cfe0dd;--hl:#ffe874;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1b1c;--card:#16282a;--ink:#e4f4f1;--line:#2d4a4c;--hl:#665800;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:18px}
+details,.box{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:6px 14px}summary{cursor:pointer}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 4px}a{color:inherit}button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}progress{width:100%}label{display:block}
+main{max-width:980px}header{padding:20px;border-radius:16px;color:#10202a;background:linear-gradient(110deg,#7ef0cf,#8fc8ff,#cbb0ff,#ffc0a8)}header h1{margin:0}
+.big{font-size:2.4rem;font-weight:800}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+.grid>details{margin:0;border-top:7px solid var(--c);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 18%,var(--card)),var(--card) 55%)}
+progress{accent-color:var(--c,#168f78)}input{font:inherit;width:80px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:6px}button{padding:2px 12px}
+.tag{font-size:.75rem;border-radius:9px;padding:0 7px;color:#10202a}.tag.C{background:#8fc8ff}.tag.D{background:#cbb0ff}.tag.S{background:#7ef0cf}
+</style></head><body><p style="max-width:900px;margin:10px auto 0;padding:0 18px"><a href="index.html" style="color:inherit">All my planners</a></p><main id="app"></main><script>
+// [subject, days, resource, "*" marks a GATE CSE match: "*sub;sub", [[question,answer]]]
+const T=[
+["Calculus",11,"Spivak, Calculus; Lang, A First Course in Calculus","CDS Limits, continuity, differentiability;CS Mean value theorem;CDS Maxima and minima;DS Single-variable optimisation;DS Taylor series;CS Definite and indefinite integration;S Sequences and series;S Multivariable derivatives and integrals",[["Find lim (1 − cos 3x)/x² as x → 0.","9/2"],["Integrate x·e^(−2x) from 0 to ∞.","1/4"]]],
+["Linear algebra",12,"Lang, Linear Algebra; Axler, Linear Algebra Done Right","CDS Matrices and determinants;CDS Systems of equations, Gaussian elimination;CDS LU decomposition;CDS Eigenvalues and eigenvectors;DS Vector spaces, subspaces, linear independence;DS Rank and nullity;DS Projections and orthogonal matrices;D Idempotent and partition matrices, quadratic forms;DS Singular value decomposition",[["Eigenvalues of [[2,1],[1,2]]?","1 and 3"],["Rank of the matrix with rows (1,2,3), (2,4,6), (1,0,1)?","2"]]],
+["Ordinary differential equations",7,"Arnold, Ordinary Differential Equations; Hirsch and Smale","S First order: separable and linear;S Second order, constant coefficients;S Linear systems;S Stability and phase portraits",[["Solve y′ = 2xy with y(0) = 3.","y = 3e^(x²)"],["General solution of y″ − 3y′ + 2y = 0?","C1·e^x + C2·e^(2x)"]]],
+["Probability",9,"Ross, A First Course in Probability; Tijms, Understanding Probability","CDS Counting, conditional probability, Bayes theorem;CDS Random variables, mean, variance;CDS Uniform, binomial, Poisson, normal, exponential;D Bernoulli, t and chi-squared distributions;DS Joint distributions, covariance, correlation;DS Conditional expectation and central limit theorem",[["Two dice: P(sum is 8, given the first is even)?","1/6"],["X is exponential with rate 2. P(X > 1)?","e^(−2)"]]],
+["Mathematical statistics",5,"Ross, probability text for basics; add any introductory statistics text","CDS Mean, median, mode, standard deviation;S Estimators, bias, maximum likelihood;DS Confidence intervals;DS z, t and chi-squared tests",[["7 successes in 10 Bernoulli trials. MLE of p?","0.7"],["Unbiased sample variance of 2, 4, 6?","4"]]],
+["Discrete mathematics and graph theory",12,"Your GATE CSE discrete maths notes and PYQs","CDS Propositional and predicate logic;CS Sets, relations, functions;C Partial orders and lattices;C Monoids and groups;CS Counting and recurrences;C Generating functions;CS Graph connectivity, matching, colouring",[["Edges in a tree with n vertices?","n − 1"],["Binary strings of length 5 with no two adjacent 1s?","13"]]],
+["Basic algorithms and programming",2,"Your GATE CSE algorithms and data structure notes","CDS Asymptotic complexity;CDS Sorting, searching, hashing;CDS Graph traversal and shortest paths;CS Dynamic programming and greedy",[["Solve T(n) = 2T(n/2) + n.","Θ(n log n)"],["Dijkstra with a binary heap costs?","O((V + E) log V)"]]],
+["Revision and mock exams",7,"Official Skoltech samples (links at the top)","S Timed official samples;CD Maths PYQs from GATE CSE and DA;CDS Error log and formula sheet",[]]];
+let S={done:{},time:{},run:null};try{Object.assign(S,JSON.parse(localStorage.skol2||"{}"))}catch(e){}
+S.solved??={};S.score??={};
+const GOAL=[150,130,80,120,50,120,20,6];
+const save=()=>{try{localStorage.skol2=JSON.stringify(S)}catch(e){}};
+const open=new Set(),START=Date.UTC(2027,1,10),d=n=>new Date(START+n*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const secs=i=>(S.time[i]||0)+(S.run&&S.run.i==i?(Date.now()-S.run.at)/1000:0),h=i=>(secs(i)/3600).toFixed(2);
+const L=(u,t)=>`<a href="https://box.skoltech.ru/index.php/s/${u}" target="_blank" rel="noopener">${t}</a>`;
+function render(){let n=0;const body=T.map((t,i)=>{const a=n;n+=t[1];const subs=t[3].split(";");
+const goal=GOAL[i],got=S.solved[i]||0,sc=S.score[i]??"",hrs=t[1]*3,x=secs(i)/3600,ready=subs.every((_,j)=>S.done[i+"-"+j])&&got>=goal&&+sc>=80;
+return`<details style="--c:hsl(${i*47} 75% 55%)" data-i="${i}" ${open.has(i)?"open":""}><summary><b>${t[0]}</b> ${ready?"✅ exam ready":""}<br>${d(a)} to ${d(n-1)}, <b>${hrs} h</b> to complete, ${Math.max(0,hrs-x).toFixed(1)} h left<progress max="${hrs}" value="${x}"></progress><progress max="${subs.length}" value="${subs.filter((_,j)=>S.done[i+"-"+j]).length}"></progress></summary>
+<p>Read: ${t[2]}</p><p>${i==7?"Timed mocks done":"Problems solved"}: <b>${got}</b> of ${goal} <button data-add="${i}" data-n="-1" aria-label="Subtract">−</button> <button data-add="${i}" data-n="${i==7?1:5}">+${i==7?1:5}</button></p><p>Latest timed test % <input type="number" min="0" max="100" data-score="${i}" value="${sc}"></p><p>Logged <span data-t="${i}">${h(i)}</span> h <button data-run="${i}">${S.run&&S.run.i==i?"Stop":"Start"}</button></p>
+${subs.map((s,j)=>`<label><input type="checkbox" data-k="${i}-${j}" ${S.done[i+"-"+j]?"checked":""}> ${(([tag,...w])=>{const x=w.join(" ");return(tag.length>1?`<mark>${x}</mark>`:x)+" "+[...tag].map(c=>`<span class="tag ${c}">${{C:"CSE",D:"DA",S:"Skoltech"}[c]}</span>`).join(" ")})(s.split(" "))}</label>`).join("")}
+${t[4].map(q=>`<details><summary>${q[0]}</summary>Answer: ${q[1]}</details>`).join("")}</details>`}).join("");
+const total=T.reduce((a,t)=>a+t[1]*3,0),logged=T.reduce((a,_,i)=>a+secs(i)/3600,0);
+app.innerHTML=`<header><h1>GATE CSE, DA and Skoltech maths</h1><div class="big">${Math.max(0,total-logged).toFixed(1)} h left</div>of ${total} h, 10 Feb to 15 Apr 2027, 3 hours a day</header><p>One maths track for GATE CSE, GATE DA and Skoltech. <mark>Highlighted</mark> topics count for more than one exam. A subject is exam ready when every topic is ticked, the problem goal is met and a timed test scores 80% or more.</p>
+<div class="box">Official samples: ${L("5HnEeaanAsLvRXk","online test")}, ${L("oq8RaEHjUR08ojx","math exam")}, ${L("h09vK4DcfKmMY4f","math exam (new)")}. Official page: <a href="https://msc.skoltech.ru/data-science" target="_blank" rel="noopener">AI and Machine Learning MSc</a></div>
+<div class="box">Each day: 75 min reading, 90 min problems, 15 min recall.</div><div class="grid">${body}</div>`}
+app.onclick=e=>{const a=e.target.dataset.add;if(a!==undefined){S.solved[a]=Math.max(0,(S.solved[a]||0)+ +e.target.dataset.n*(e.target.dataset.n<0&&a!=7?5:1));save();render();return}const i=e.target.dataset.run;if(i===undefined)return;if(S.run)S.time[S.run.i]=secs(S.run.i);S.run=S.run&&S.run.i==i?null:{i,at:Date.now()};save();render()};
+app.onchange=e=>{const k=e.target.dataset.k;const s=e.target.dataset.score;if(k){e.target.checked?S.done[k]=1:delete S.done[k];save();render()}else if(s!==undefined){S.score[s]=e.target.value;save();render()}};
+app.addEventListener("toggle",e=>{const i=e.target.dataset.i;if(i!==undefined)e.target.open?open.add(+i):open.delete(+i)},true);
+render();setInterval(()=>{if(S.run){const e=document.querySelector(`[data-t="${S.run.i}"]`);if(e)e.textContent=h(S.run.i)}},1000);
+</script></body></html>
